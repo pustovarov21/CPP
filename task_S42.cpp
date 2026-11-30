@@ -1,19 +1,33 @@
 #include <iostream>
-#include <algorithm>
 #include <locale.h>
-void sort(int* a) {
-    std::sort(a, a + 10, std::greater<int>());
+using namespace std;
+
+void sort(int a[10]) {
+    for (int i = 0; i < 10; i++) {
+        for (int j = i + 1; j < 10; j++) {
+            if (a[i] < a[j]) {
+                int temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+        }
+    }
 }
 
 int main() {
     setlocale(LC_ALL, "Russian");
-    int a[10] = {1, 8, 3, 6, 5, 4, 9, 2, 8, 12};
+
+    int a[10] = {15, 4, 27, 11, 3, 19, 8, 22, 6, 13};
 
     sort(a);
 
+    cout << "Отсортированный массив: ";
+
     for (int i = 0; i < 10; i++) {
-        std::cout << a[i] << " ";
+        cout << a[i] << " ";
     }
+
+    cout << endl;
 
     return 0;
 }
